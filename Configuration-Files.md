@@ -104,7 +104,9 @@ SQLALCHEMY_BINDS = {
 
 ## Blueprint Configuration File
 
-Blueprints require a config file to configure their settings. The config file should look like this:
+Blueprints require a config file to configure their settings, this config file must be beside the `__init__.py` module and be called `config.toml`
+
+The config file should look like this:
 
 ```toml
 enabled = "yes"
