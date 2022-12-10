@@ -1,3 +1,5 @@
+## Folder Structure
+
 The best way to use Flask-BigApp is by setting up Flask to work with Python packages (A folder that contains an `__init__.py` file)
 
 Here's an example of a simple package folder structure:
