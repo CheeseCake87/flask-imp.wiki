@@ -87,6 +87,8 @@ class ExampleTable(db.Model):
 
 ## Working with the model_class method
 
+The `model_class` looks up all imported model classes and remove the need to import the class from the model file.
+
 Here's an example of how you can query using the `bigapp.model_class` method:
 ( this assumes you have `bigapp = BigApp()` in your apps `__init__.py` file )
 
