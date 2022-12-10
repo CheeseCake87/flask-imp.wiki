@@ -4,6 +4,22 @@ You can auto import blueprints using:
 
 `bigapp.import_blueprints("blueprints")`
 
+
+The `blueprints` folder should sit like this in the app folder:
+
+```
+ProjectFolder/
+├── app/
+│   ├── blueprints/ <=
+│   ├── static/
+│   ├── templates/
+│   ├── routes/
+│   ├── __init__.py
+│   └── default.config.toml
+├── venv
+└── run.py
+```
+
 The shape of your folder to import blueprints from should look like this:
 
 
@@ -27,21 +43,6 @@ blueprints/
     │       └── index.html
     ├── __init__.py
     └── config.toml
-```
-
-The `blueprints` folder should sit like this in the app folder:
-
-```
-ProjectFolder/
-├── app/
-│   ├── blueprints/ <=
-│   ├── static/
-│   ├── templates/
-│   ├── routes/
-│   ├── __init__.py
-│   └── default.config.toml
-├── venv
-└── run.py
 ```
 
 In the above we are nesting all templates under a folder with the same name as the blueprint. This is a workaround to allow you to have template files with the
