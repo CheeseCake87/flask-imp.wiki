@@ -4,6 +4,23 @@ You can auto import blueprints using:
 
 `bigapp.import_blueprints("blueprints")`
 
+`app/__init__.py`
+
+```python
+from flask import Flask
+from flask_bigapp import BigApp
+
+bigapp = BigApp()
+
+
+def create_app():
+    main = Flask(__name__)
+    bigapp.init_app(main)
+    bigapp.import_builtins("routes")
+    bigapp.import_blueprints("blueprints")
+    return main
+```
+
 
 The `blueprints` folder should sit like this in the app folder:
 
