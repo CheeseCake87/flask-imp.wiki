@@ -74,7 +74,7 @@ static_folder = "static"
 template_folder = "templates"
 ```
 
-The generated `default.config.toml` has a lot more, this is covered in the configuration guide.
+The generated `default.config.toml` has a lot more, this is covered in [BigApp Class Configuration File](https://github.com/CheeseCake87/Flask-BigApp/wiki/Configuration-Files#bigapp-class-configuration-file).
 
 ## `app/routes/index.py`
 
