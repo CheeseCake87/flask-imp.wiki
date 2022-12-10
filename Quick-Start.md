@@ -124,6 +124,6 @@ def my_page():
     return "This is my page route"
 ```
 
-This will not be auto imported along side the `index.py` module.
+This will now be auto imported along side the `index.py` module. You can keep adding module files and they will be auto imported.
 
 This is the simplest setup of Flask-BigApp
