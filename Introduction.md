@@ -1,6 +1,6 @@
 ![](https://github.com/CheeseCake87/Flask-BigApp/blob/master/app/structures/default_theme/static/img/Flask-BigApp-Logo-white-bg.png)
 
-# Flask-BigApp
+**Flask-BigApp**
 
 `pip install flask-bigapp`
 
