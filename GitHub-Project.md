@@ -5,7 +5,7 @@ This github project is a working example. This project covers how to work with m
 
 (Assuming location is home directory)
 
-### Git clone:
+**Git clone:**
 
 ```bash
 git clone https://github.com/CheeseCake87/Flask-BigApp.git
