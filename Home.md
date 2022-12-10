@@ -8,7 +8,7 @@
 
 `NOTE:` This version; Being 1.4.* and above includes some breaking changes from anything on version 1.3.* and below.
 
-## What is Flask-BigApp?
+What is Flask-BigApp?
 
 Flask-BigApp's main purpose is to help simplify the importing of blueprints, routes and models.
 It has a few extra features built in to help with theming, securing pages and password authentication.
