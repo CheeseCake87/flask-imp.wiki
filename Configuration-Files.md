@@ -66,3 +66,72 @@ Here's an example of setting environment variables in linux:
 
 The environment variables to pass in are defined in the config file, have a look at `random_value`.
 To set this we will need to do: `export TAGS_CAN_BE_ANYTHING="what we put here will be the new value"`
+
+`NOTE:` The only accepted types of databases are: mysql / postgresql / sqlite / oracle
+
+Flask-BigApp will also handle any binds. Any database settings added after the database.main section, will be added as a bind.
+
+```toml
+...
+[database]
+[database.main]
+enabled = true
+type = "sqlite"
+database_name = "database"
+location = "db"
+port = ""
+username = "user"
+password = "password"
+
+[database."defined_name"]
+enabled = true
+type = "sqlite"
+database_name = "other_database"
+location = "db"
+port = ""
+username = "user"
+password = "password"
+```
+
+This is the same as the configuration:
+
+```text
+SQLALCHEMY_DATABASE_URI = 'sqlite:////absolute_app_path/db/database.db'
+SQLALCHEMY_BINDS = {
+    'defined_name': 'sqlite:////absolute_app_path/db/other_database.db',
+}
+```
+
+## Blueprint Configuration File
+
+Blueprints require a config file to configure their settings. The config file should look like this:
+
+```toml
+enabled = "yes"
+
+[settings]
+url_prefix = "/"
+template_folder = "templates"
+static_folder = "static"
+static_url_path = "/blueprint1/static"
+
+[session]
+var_in_session = "this can be loaded using bp.init_session()"
+permissions = ["this", "that"]
+logged_in = true
+not_logged_in = false
+```
+
+`NEW IN 1.3.*`
+Blueprint config.toml can also look like this:
+
+```toml
+enabled = "yes"
+url_prefix = "/"
+
+[session]
+var_in_session = "this can be loaded using bp.init_session()"
+permissions = ["this", "that"]
+logged_in = true
+not_logged_in = false
+```
