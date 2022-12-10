@@ -4,6 +4,8 @@ You can auto import routes, template filters, context processors, etc.. from a f
 
 `bigapp.import_builtins("builtins")`
 
+See [Quick Start](https://github.com/CheeseCake87/Flask-BigApp/wiki/Quick-Start) for a better example.
+
 Here's an example of the builtins folder structure:
 
 ```text
