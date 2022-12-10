@@ -198,7 +198,7 @@ This will now allow for using url_for like this:
 
 `url_for("blueprint1.nested_blueprint.index")`
 
-### Importing multiple nested blueprints
+## Importing multiple nested blueprints
 
 You can import multiple nested blueprints by placing the nested blueprints in a folder, here's an example folder structure:
 
