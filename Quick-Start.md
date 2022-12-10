@@ -25,5 +25,11 @@ from app import create_app
 if __name__ == '__main__':
     create_app().run()
 else:
-    wsgi = create_app()
+    app = create_app()
 ```
+Normally the the `__name__` method returns the name of the module. Although when Python runs a module (A `.py` file (*)) for example `python3 run.py` it renames the name of `run.py` to `__main__`. So when you do `python3 run.py` it will see that the `__name__` of the module is `__main__` and run `create_app().run()`
+
+((*) The official definition of a module is _A module is a file containing Python definitions and statements._)
+
+The `else` statement in here is used by wsgi HTTP servers like Gunicorn to start the app. For example `gunicorn -b 0.0.0.0:5000 -w 3 run:app` As long as you set the current working directory to where the `run.py` file is, Gunicorn will look for the `run.py` file and find the `app` object. So `run:app` translates to `run.py:create_app()`
+
