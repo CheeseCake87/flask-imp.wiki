@@ -85,11 +85,11 @@ class ExampleTable(db.Model):
     thing = db.Column(db.String(256), nullable=False)
 ```
 
-## Working with the model_class method
+## Working with the model() method
 
-The `model_class` method looks up all imported model classes and remove the need to import the class from the model file.
+The `model()` method looks up all imported model classes to remove the need to import the class from the model file.
 
-Here's an example of how you can query using the `bigapp.model_class` method:
+Here's an example of how you can query using the `bigapp.model()` method:
 ( this assumes you have `bigapp = BigApp()` in your apps `__init__.py` file )
 
 ```python
@@ -101,8 +101,9 @@ from .. import bp
 
 @bp.route("/database-example", methods=["GET"])
 def database_example():
+
     # Load the ExampleUser class found in the import_models folder, this way saves having to import files
-    example_user = bigapp.model_class("ExampleUser")
+    example_user = bigapp.model("ExampleUser")
 
     user_id = 1
     result = "NULL"
