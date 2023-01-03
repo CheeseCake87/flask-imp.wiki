@@ -144,7 +144,7 @@ not_logged_in = false
 
 Themes require a config file to configure their settings, this config file must be beside their root directory and be called `config.toml`
 
-See the Importing Themes page.
+See the Working With Themes page.
 
 The config file should look like this:
 
