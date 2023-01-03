@@ -1,17 +1,17 @@
 
-## Importing Structures (themes)
+## Importing Themes
 
-You can register structures (themes) from a folder using:
+You can register themes from a folder using:
 
-`bigapp.import_structures("structures")`
+`bigapp.import_themes("themes")  # this will import a folder with many themes`
 
-Structures work the same as blueprints but are used for
+Themes work the same as blueprints but are used for
 theming and do not have the need for a config file or `__init__.py` file.
 
-Here's an example of the folder layout of the `structures` folder:
+Here's an example of the folder layout of the `themes` folder:
 
 ```text
-structures/
+themes/
 └── theme1/
     ├── static/
     │   ├── logo.png
@@ -26,7 +26,24 @@ structures/
                 └── theme1_menu.html
 ```
 
-Here's a few examples of how you would work with structures:
+`bigapp.import_theme("theme")  # works the same as import_themes, but imports a single theme folder`
+
+```text
+theme1/
+├── static/
+│   ├── logo.png
+│   └── style.css
+└── templates/
+    └── theme1/
+        ├── extend/
+        │   └── main.html
+        ├── includes/
+        │   └── footer.html
+        └── macros/
+            └── theme1_menu.html
+```
+
+Here's a few examples of how you would work with themes:
 
 **extending a template:**
 
@@ -55,7 +72,7 @@ This would be placed at the top of a template file of a blueprint,
 <img src="{{ url_for('theme1.static', filename='logo.png') }}" alt="logo">
 ```
 
-A structures (themes) main purpose is to allow blueprints templates to work with structure blocks and static files.
+A themes main purpose is to allow blueprint templates to work with structure blocks and static files.
 
 Say, for example you set a blueprint template to extend a structure template, you can then use the structure blocks in the blueprint template.
 
@@ -89,4 +106,4 @@ Say, for example you set a blueprint template to extend a structure template, yo
 ...
 ```
 
-This allows for switching between structures, or working with similar structures.
+This allows for switching between themes, or working with similar structures.
