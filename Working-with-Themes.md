@@ -11,37 +11,67 @@ theming and do not have the need for a config file or `__init__.py` file.
 Here's an example of the folder layout of the `themes` folder:
 
 ```text
-themes/
-└── theme1/
-    ├── static/
-    │   ├── logo.png
-    │   └── style.css
-    └── templates/
-        └── theme1/
-            ├── extend/
-            │   └── main.html
-            ├── includes/
-            │   └── footer.html
-            └── macros/
-                └── theme1_menu.html
+app/themes/theme1/
+├── builtins/
+│  ├── context_processors.py
+│  └── filters.py
+├── config.ini
+├── config.toml
+├── static/
+│  ├── css/
+│  │  └── custom.css
+│  ├── img/
+│  │  └── Flask-BigApp-Logo.png
+│  └── js/
+│     └── main.js
+└── templates/
+   └── cli_created/
+      ├── errors/
+      │  ├── 400.html
+      │  ├── 401.html
+      │  ├── 403.html
+      │  ├── 404.html
+      │  ├── 405.html
+      │  └── 500.html
+      ├── extends/
+      │  └── main.html
+      └── includes/
+         ├── footer.html
+         └── menu.html
 ```
 
-`bigapp.import_theme("theme")  # works the same as import_themes, but imports a single theme folder`
+`bigapp.import_theme("theme")  # works the same as import_themes, but imports a single theme`
+
+
+**You can generate a theme by using the cli command `flask-bigapp add-theme`**
+
+
+Themes are really just blueprints without routes, and are used to place static files and extended templates in one place.
+
+They can also support filters and context processors by placing `.py` files in the `builtins` folder, these must be under a loader function, and example shown here:
+
+```python
+def loader(app):
+    from markupsafe import Markup
+
+    @app.template_filter('example')
+    def filter_(value: str) -> str:
+        """
+        Usage
+
+        {{ "hello" | example }} = The string value passed in is: hello -> here is something after that value.
+        """
+        return Markup(f"The string value passed in is: {value} -> here is something after that value.")
+```
+
+This is an example of the `filters.py` file in the `builtins` directory
 
 ```text
-theme1/
-├── static/
-│   ├── logo.png
-│   └── style.css
-└── templates/
-    └── theme1/
-        ├── extend/
-        │   └── main.html
-        ├── includes/
-        │   └── footer.html
-        └── macros/
-            └── theme1_menu.html
+app/themes/theme1/builtins/
+├── context_processors.py
+└── filters.py
 ```
+
 
 Here's a few examples of how you would work with themes:
 
