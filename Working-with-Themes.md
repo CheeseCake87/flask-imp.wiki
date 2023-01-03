@@ -1,12 +1,15 @@
 
 ## Importing Themes
 
+**You can generate a theme by using the cli command `flask-bigapp add-theme`**
+
 You can register themes from a folder using:
 
 `bigapp.import_themes("themes")  # this will import a folder with many themes`
+`bigapp.import_theme("theme")  # works the same as import_themes, but imports a single theme`
 
-Themes work the same as blueprints but are used for
-theming and do not have the need for a config file or `__init__.py` file.
+
+Themes are just blueprints without routes, and are used to place static files and extended templates in one place.
 
 Here's an example of the folder layout of the `themes` folder:
 
@@ -15,7 +18,6 @@ app/themes/theme1/
 ├── builtins/
 │  ├── context_processors.py
 │  └── filters.py
-├── config.ini
 ├── config.toml
 ├── static/
 │  ├── css/
@@ -40,13 +42,6 @@ app/themes/theme1/
          └── menu.html
 ```
 
-`bigapp.import_theme("theme")  # works the same as import_themes, but imports a single theme`
-
-
-**You can generate a theme by using the cli command `flask-bigapp add-theme`**
-
-
-Themes are really just blueprints without routes, and are used to place static files and extended templates in one place.
 
 They can also support filters and context processors by placing `.py` files in the `builtins` folder, these must be under a loader function, and example shown here:
 
