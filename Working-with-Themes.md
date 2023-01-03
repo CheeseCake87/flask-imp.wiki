@@ -99,7 +99,7 @@ This would be placed at the top of a template file of a blueprint,
 **pulling a static file:**
 
 ```html
-<img src="{{ url_for('theme1.static', filename='logo.png') }}" alt="logo">
+<img src="{{ url_for('theme1.static', filename='Flask-BigApp-Logo.png') }}" alt="logo">
 ```
 
 A themes main purpose is to allow blueprint templates to work with structure blocks and static files.
