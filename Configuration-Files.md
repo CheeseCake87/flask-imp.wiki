@@ -139,3 +139,17 @@ permissions = ["this", "that"]
 logged_in = true
 not_logged_in = false
 ```
+
+## Theme Configuration File
+
+Themes require a config file to configure their settings, this config file must be beside their root directory and be called `config.toml`
+
+See the Importing Themes page.
+
+The config file should look like this:
+
+```toml
+enabled = "yes"
+static_folder = "static"
+static_url_path = "/theme/static"
+```
