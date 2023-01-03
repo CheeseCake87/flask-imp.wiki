@@ -107,7 +107,7 @@ A themes main purpose is to allow blueprint templates to work with structure blo
 Say, for example you set a blueprint template to extend a structure template, you can then use the structure blocks in the blueprint template.
 
 ```jinja
-{% extends "theme1/extend/main.html" %}
+{% extends "theme1/extends/main.html" %}
 
 {% block title %}Home{% endblock %}
 
@@ -116,7 +116,7 @@ Say, for example you set a blueprint template to extend a structure template, yo
 {% endblock %}
 ```
 
-`theme1/extend/main.html` file:
+`theme1/extends/main.html` file:
 
 ```jinja
 ...
