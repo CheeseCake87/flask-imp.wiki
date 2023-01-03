@@ -78,7 +78,7 @@ Here's a few examples of how you would work with themes:
 **extending a template:**
 
 ```html
-{% extends "theme1/extend/main.html" %}
+{% extends "theme1/extends/main.html" %}
 ```
 
 This would be placed at the top of a template file of a blueprint,
