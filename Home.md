@@ -1,8 +1,8 @@
-![](https://github.com/CheeseCake87/Flask-BigApp/blob/master/app/structures/default_theme/static/img/Flask-BigApp-Logo-white-bg.png)
+![](https://raw.githubusercontent.com/CheeseCake87/Flask-BigApp/master/app/theme/static/img/Flask-BigApp-Logo.png)
 
-**Flask-BigApp**
+# Flask-BigApp-Edge
 
-`pip install flask-bigapp`
+`pip install Flask-BigApp-Edge`
 
 ![Tests](https://github.com/CheeseCake87/Flask-BigApp/actions/workflows/tests.yml/badge.svg)
 
