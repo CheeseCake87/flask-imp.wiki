@@ -27,7 +27,7 @@ app/themes/theme1/
 │  └── js/
 │     └── main.js
 └── templates/
-   └── cli_created/
+   └── theme1/
       ├── errors/
       │  ├── 400.html
       │  ├── 401.html
