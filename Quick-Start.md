@@ -78,18 +78,16 @@ The generated `default.config.toml` has a lot more, this is covered in [BigApp C
 
 ## `app/routes/index.py`
 
-The `bigapp.import_builtins` expects each module to work with `current_app`, here's an example of what the `app/routes/index.py` looks like:
+The `bigapp.import_builtins` expects each module to have a loader function, here's an example of what the `app/routes/index.py` looks like:
 
 ```python
-from flask import current_app
-
-
-@current_app.route("/", methods=['GET'])
-def index_page():
-    """
-    Example index route
-    """
-    return "You will see this text in the browser"
+def loader(app):
+    @app.route("/", methods=['GET'])
+    def index_page():
+        """
+        Example index route
+        """
+        return "You will see this text in the browser"
 ```
 
 ## Adding a new module: `app/routes/my_page.py`
@@ -113,15 +111,13 @@ ProjectFolder/
 Here's the contents of the `my_page.py` module:
 
 ```python
-from flask import current_app
-
-
-@current_app.route("/my-page", methods=['GET'])
-def my_page():
-    """
-    My Page Route
-    """
-    return "This is my page route"
+def loader(app):
+    @app.route("/my-page", methods=['GET'])
+    def my_page():
+        """
+        My Page Route
+        """
+        return "This is my page route"
 ```
 
 This will now be auto imported along side the `index.py` module. You can keep adding module files and they will be auto imported.
