@@ -114,9 +114,11 @@ The config file should look like this:
 enabled = "yes"
 
 [settings]
-url_prefix = "/"
-template_folder = "templates"
+url_prefix = "/blueprint1"
+subdomain = ""
+url_defaults = {}
 static_folder = "static"
+template_folder = "templates"
 static_url_path = "/blueprint1/static"
 
 [session]
@@ -126,19 +128,7 @@ logged_in = true
 not_logged_in = false
 ```
 
-`NEW IN 1.3.*`
-Blueprint config.toml can also look like this:
-
-```toml
-enabled = "yes"
-url_prefix = "/"
-
-[session]
-var_in_session = "this can be loaded using bp.init_session()"
-permissions = ["this", "that"]
-logged_in = true
-not_logged_in = false
-```
+`note` Be sure to disable the settings you don't need in the blueprint config
 
 ## Theme Configuration File
 
