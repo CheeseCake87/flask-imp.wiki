@@ -43,7 +43,7 @@ SQLALCHEMY_BINDS = {
 ## Importing Models
 
 You can import model classes from a single file, of a folder of
-model files by using the `bigapp.import_models(file="models.py", folder="models")` method.
+model files by using the `bigapp.import_models(from_file="models.py", from_folder="models")` method.
 
 Here's an example of how you can setup Flask-BigApp to import model classes:
 
@@ -61,11 +61,11 @@ def create_app():
     bigapp.init_app(app)  # This will set the SQLALCHEMY_DATABASE_URI
     db.init_app(app)  # init the SQLAlchemy instance
     bigapp.import_builtins("routes")
-    bigapp.import_models(file="models.py")
+    bigapp.import_models(from_file="models.py")
     # OR
-    bigapp.import_models(folder="models")
+    bigapp.import_models(from_folder="models")
     # OR
-    bigapp.import_models(file="models.py", folder="models")
+    bigapp.import_models(from_file="models.py", from_folder="models")
     return app
 ```
 
