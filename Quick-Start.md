@@ -35,7 +35,7 @@ Normally the the `__name__` method returns the name of the module. Although when
 
 ((*) The official definition of a module is _A module is a file containing Python definitions and statements._)
 
-The `else` statement in here is used by wsgi HTTP servers like Gunicorn to start the app. #
+The `else` statement in here is used by wsgi HTTP servers like Gunicorn to start the app.
 
 For example `gunicorn -b 0.0.0.0:5000 -w 3 run:app` 
 
