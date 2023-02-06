@@ -6,7 +6,7 @@ This config file defaults to `default.config.toml`
 
 If Flask-BigApp is unable to find the `default.config.toml` file, it will create one.
 
-To change the config file do: `bigapp.init_app(main, "other.config.toml")`
+To change the config file do: `bigapp.init_app(app, "other.config.toml")`
 
 You can also set the config file by setting the `BA_CONFIG` environment variable.
 For example: (in terminal (linux)) `export BA_CONFIG=production.config.toml`
