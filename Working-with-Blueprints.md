@@ -245,13 +245,13 @@ def after_app_request(response):
     return response
 ```
 
-## Creating a Blueprint via the CLI (NEW, BETA Feature)
+## Creating a Blueprint via the CLI
 
 You can create a blueprint via the CLI using:
 
-`python3 -m flask_bigapp --add-bp-in "app/blueprints" --called "new_blueprint"`
+`flask_bigapp --add-bp`
 
-This will create a new blueprint called `new_blueprint` and place it in the folder you specified. It creates the following folder structure:
+This will guide you through the creation of a new blueprint. In the example below, I created a new blueprint called `new_blueprint`
 
 ```text
 blueprints/
