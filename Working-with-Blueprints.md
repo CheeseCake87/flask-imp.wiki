@@ -1,5 +1,7 @@
 ## Importing Blueprints
 
+**You can generate a blueprint by using the cli command `flask-bigapp add-bp`**
+
 You can auto import blueprints using:
 
 `bigapp.import_blueprints("blueprints")`
@@ -245,23 +247,3 @@ def after_app_request(response):
     return response
 ```
 
-## Creating a Blueprint via the CLI
-
-You can create a blueprint via the CLI using:
-
-`flask_bigapp --add-bp`
-
-This will guide you through the creation of a new blueprint. In the example below, I created a new blueprint called `new_blueprint`
-
-```text
-blueprints/
-└── new_blueprint/
-    ├── routes/
-    │   └── index.py
-    ├── templates/
-    │   └── new_blueprint/
-    │       └── index.html
-    ├── static/
-    ├── __init__.py
-    └── config.toml
-```
