@@ -6,6 +6,7 @@
 You can register themes from a folder using:
 
 `bigapp.import_themes("themes")  # this will import a folder with many themes`
+
 `bigapp.import_theme("theme")  # works the same as import_themes, but imports a single theme`
 
 
