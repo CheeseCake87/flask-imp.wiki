@@ -15,7 +15,8 @@ def admin_page():
     login_check will NOT redirect if session['logged_in'] is equal to True
     """
 
-    return "If the session key 'logged_in' is True, you will see this message. If not, you will be redirected to the login page."
+    return """If the session key 'logged_in' is True, you will see this message. 
+           If not, you will be redirected to the login page."""
 
 
 @bp.route("/login", methods=["GET"])
@@ -23,10 +24,13 @@ def admin_page():
 def login_page():
 
     """
-    Due to redirect_on_value being set to false, login_check will redirect if session['logged_in'] is equal to True
+    Due to redirect_on_value being set to false, 
+    login_check will redirect if session['logged_in'] is equal to True
     """
 
-    return "If the session key 'logged_in' is true, meaning the user is logged in, you will be redirected to the admin page."
+    return """If the session key 'logged_in' is true, 
+              meaning the user is logged in, you will be 
+              redirected to the admin page."""
 
 
 # further use
@@ -41,7 +45,9 @@ def system_page():
     endpoint_kwargs -> .../login?url_var=this-will-be-passed-to-the-endpoint
     """
 
-    return "If the session key 'logged_in' is true, meaning the user is logged in, you will be redirected to the admin page."
+    return """If the session key 'logged_in' is true, 
+              meaning the user is logged in, you will 
+              be redirected to the admin page."""
 
 
 @bp.route("/system", methods=["GET"])
@@ -54,14 +60,18 @@ def system_page():
 def system_page():
 
     """
-    permission_check will NOT redirect if session['permissions'] contains 'admin'
+    permission_check will NOT redirect if 
+    session['permissions'] contains 'admin'
     
-    session['permissions'] must be set as a list, session['permissions'] = ['admin', 'manager'] for example.
+    session['permissions'] must be set as a list, 
+    session['permissions'] = ['admin', 'manager'] for example.
 
     endpoint_kwargs -> .../admin?coming_from=system-page
     """
 
-    return "If the session key 'logged_in' is true, meaning the user is logged in, you will be redirected to the admin page."
+    return """If the session key 'logged_in' is true, 
+              meaning the user is logged in, you will 
+              be redirected to the admin page."""
 
 
 ```
