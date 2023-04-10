@@ -130,3 +130,54 @@ def database_example():
     render = "blueprint1/database-example.html"
     return render_template(render, result=result)
 ```
+
+## Working with the built-in orm mixin
+
+There is a built-in mixin for CRUD operations that you can add to your models to take away some of the work of creating these yourself. Here's how it works:
+
+
+```python
+from flask_bigapp.orm import CrusMixin
+from app import db
+from sqlalchemy import ForeignKey
+
+
+class ExampleTable(db.Model, CrudMixin):
+    __id_field__ = "example_id"
+    __session__ = db.session
+
+    __tablename__ = "fl_example_table"
+    example_id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, ForeignKey('fl_example_user.user_id'))
+    thing = db.Column(db.String(256), nullable=False)
+```
+
+The CrudMixin class will use the `__if_field__` and `__session__` attributes to enable easier database functionality.
+
+Here's an example of of creating with the mixin, and using the model lookup
+
+```python
+bigapp.model("ExampleTable").create(
+        values={
+            "user_id": 1,
+            "thing": "mixin_thing"
+        }
+    )
+```
+
+of course you can also import the model from whatever model folder you have.
+
+```python
+from app.models.example_table import ExampleTable
+
+...
+
+ExampleTable.create(
+        values={
+            "user_id": 1,
+            "thing": "mixin_thing"
+        }
+    )
+```
+
+Functions available in this mixin are: `create()`, `read()`, `update()`, `delete()`
